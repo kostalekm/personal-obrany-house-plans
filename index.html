@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obřany house – all designs</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9ECE6; --surface:#F7F8F4; --ink:#1E2824; --muted:#56635C; --line:#C9D0C7;
+  --accent:#9A6634; --plot:#D8CBB8; --plot-ink:#6E5A40; --ok:#3F6B4E;
+  --sans:"Barlow","Segoe UI",system-ui,-apple-system,sans-serif;
+  --cond:"Barlow Semi Condensed","Arial Narrow","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#151B19; --surface:#1D2522; --ink:#E3E8E3; --muted:#9AA69F; --line:#33403A;
+    --accent:#D49A5E; --plot:#3A3128; --plot-ink:#C9AE8A; --ok:#86B596; color-scheme:dark; }
+}
+*,*::before,*::after{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.5; }
+button{ font:inherit; color:inherit; }
+a{ color:var(--accent); }
+[hidden]{ display:none !important; }
+.shell{ max-width:1440px; margin:0 auto; padding:20px 20px 40px; display:grid; grid-template-columns:340px minmax(0,1fr); gap:28px; align-items:start; }
+@media (max-width: 900px){ .shell{ grid-template-columns:1fr; padding:16px 14px 32px; } }
+.rail{ position:sticky; top:16px; display:grid; gap:14px; }
+@media (max-width: 900px){ .rail{ position:static; } .has-sel .rail{ display:none; } }
+.masthead h1{ font-family:var(--cond); font-weight:700; font-size:34px; line-height:1.02; margin:0 0 6px; }
+.masthead p{ margin:0; color:var(--muted); font-size:15px; }
+.offline{ font-size:13px; color:var(--muted); border:1px dashed var(--line); border-radius:8px; padding:8px 10px; margin:0; }
+.filters{ display:flex; flex-wrap:wrap; gap:6px; }
+.chip{ border:1px solid var(--line); background:transparent; border-radius:999px; padding:4px 12px; font-size:14px; cursor:pointer; min-height:34px; }
+.chip[aria-pressed="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.register{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.register li{ border-bottom:1px solid var(--line); }
+.row{ display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center; padding:12px 8px 12px 4px; text-decoration:none; color:inherit; }
+.row[aria-current="true"]{ background:var(--surface); box-shadow:inset 3px 0 0 var(--accent); }
+.row .nm{ font-family:var(--cond); font-weight:600; font-size:18px; line-height:1.15; display:block; }
+.row .meta{ font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:2px; }
+.has{ display:inline-flex; align-items:center; gap:4px; }
+.has::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--ok); }
+.glyph rect.fp{ fill:var(--plot); stroke:var(--plot-ink); stroke-width:1; }
+.glyph rect.ref{ fill:none; stroke:var(--line); stroke-dasharray:2 2; }
+.scale-note{ font-size:12px; color:var(--muted); margin:0; }
+.detail{ min-width:0; display:grid; gap:16px; }
+.btn.back{ display:none; }
+@media (max-width: 900px){ .btn.back{ display:inline-flex; } }
+.dhead{ display:grid; gap:8px; }
+.dhead h2{ font-family:var(--cond); font-weight:700; font-size:clamp(28px,4.2vw,44px); line-height:1.04; margin:0; }
+.dhead .summary{ margin:0; color:var(--muted); max-width:72ch; }
+.facts{ display:flex; flex-wrap:wrap; gap:6px 28px; margin:4px 0 0; }
+.facts div{ display:grid; } .facts dt{ font-size:13px; color:var(--muted); } .facts dd{ margin:0; font-weight:500; }
+.toolbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+.tabs{ display:flex; gap:2px; }
+.tab{ background:none; border:0; border-bottom:3px solid transparent; padding:10px 14px 8px; font-family:var(--cond); font-weight:600; font-size:18px; cursor:pointer; color:var(--muted); min-height:44px; }
+.tab[aria-selected="true"]{ color:var(--ink); border-bottom-color:var(--accent); }
+.tab:disabled{ opacity:.45; cursor:default; }
+.links{ display:flex; flex-wrap:wrap; gap:6px; padding-bottom:6px; }
+.btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:6px 12px; min-height:38px; font-size:14px; cursor:pointer; text-decoration:none; color:var(--ink); }
+.stage{ background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.stage iframe{ display:block; width:100%; height:max(560px, calc(100vh - 300px)); border:0; }
+.stage:fullscreen iframe{ height:100%; }
+.plans{ display:grid; gap:20px; }
+.plan{ margin:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.plan img{ display:block; width:100%; height:auto; background:#fff; }
+.plan figcaption{ padding:8px 14px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.filelist{ display:flex; flex-wrap:wrap; gap:6px; }
+.empty{ padding:60px 20px; text-align:center; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="rail" aria-label="Designs">
+    <div class="masthead">
+      <h1>Obřany house</h1>
+      <p id="countline"></p>
+    </div>
+    <p class="offline">Offline copy, saved 7 Dec 2026. Plans and models are in the <code>assets</code> folder next to this page; the 3D models need an internet connection to load their 3D engine.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by footprint"></div>
+    <ul class="register" id="register"></ul>
+    <p class="scale-note">Outlines are drawn to one scale, long side across. The dashed box is 10 × 5 m.</p>
+  </aside>
+  <main class="detail" id="detail" aria-live="polite"></main>
+</div>
+<script type="application/json" id="design-data">[{"id": "father-8x5-loft", "title": "Father’s study: 8 × 5 m, semi-buried bedrooms, living room above, loft gallery", "date": "2026-12-06", "order": 9, "cellar": true, "footprint": {"w": 5, "l": 8}, "options": ["Ship’s ladder + mezzanine", "Second stair", "With / without podium"], "modelAsset": "2737fe793d3dd302cac3c0894ac685a8", "sourceUrl": "https://claude.ai/artifact/6cJ7aii1frMhPAStxoWoZZ#father-8x5-loft", "summary": "Two bedrooms in a semi-buried lower floor (could also be declared a workshop or storage), with a winder stair in the middle and a WC under its upper flight. Above: the living room with the stove on a podium 350 mm higher, plus dining, kitchen and a bathroom where the entrance hall used to be, entered from the terrace. Over the kitchen and bathroom (2.1 m clear below) a loft gallery under a visible roof frame, reached by a ship’s ladder and a mezzanine over the stair, or by repeating the stair. Walls 300 mm, 150 mm XPS on the buried walls. Slope, terrace and roof pitch in the model are indicative. The model’s labels are in Czech.", "plans": [["fb042ad494fb6261f204df0b563abac4", "Ground floor: living room on the podium, dining, kitchen, bathroom (father’s drawing, dimensioned)"], ["20cf63e143adaad3b79b36b860ceb309", "Gallery over the kitchen and bathroom, mezzanine and ship’s ladder (father’s drawing, dimensioned)"], ["1a969c2004141f7bcb8799fc01dc1d93", "Lower floor: two bedrooms, hall with the stair and WC (father’s drawing)"], ["819086c07eee64d7edfeb07401f375d0", "Section: semi-buried bedrooms, living room, gallery under the roof frame (father’s drawing)"]], "pdfs": [["04a18024e4c90de5df3017caee4d9ef5", "Father’s 8 × 5 m loft study (4 pages)"]]}, {"id": "father-6-15x6-5", "title": "Father’s study: 6.15 × 6.5 m, with or without a cellar", "date": "2026-11-26", "order": 8, "cellar": true, "footprint": {"w": 6.15, "l": 6.5}, "options": ["Without cellar", "With cellar", "Attic A/B", "Ground floor A/B", "Cellar 1/2/3"], "modelAsset": "2d466f8981ffc8368f43abbbb6385282", "sourceUrl": "https://claude.ai/artifact/SEDC2ZgEfRBS3oiUJfeNcH", "summary": "Layout studies from Martin’s father: an almost square house of about 40 m² with a two-flight winding stair without a landing in the north-west corner. One version without a cellar, one with. Roof and façade in the model are only indicative. The model’s labels are in Czech.", "plans": [["aab63e10178eadae1fbc84b3e739db94", "Without cellar: attic and ground floor variants (father’s drawing)"], ["ba5a1d189382393753982daafe683f07", "With cellar: attic, ground floor and cellar variants (father’s drawing)"]], "pdfs": []}, {"id": "alternatives-4-5x8-9", "title": "4.5 × 8.9 m alternatives", "date": "2026-11-11", "order": 7, "cellar": false, "footprint": {"w": 4.5, "l": 8.9}, "options": ["Window kitchen", "Stair kitchen", "Podium kitchen"], "modelAsset": "d8306fa2ce7f1c0a7ec6d1d3082370a8", "sourceUrl": "https://claude.ai/artifact/GP5yuvqArX1mmBMs84HoX9", "summary": "A narrower, longer footprint on ground screws with no cellar. 4.0 × 8.4 m inside, roof 28°, stair B with 16 risers, entrance in the uphill wall and services at the east gable. The 3D model is built from the floor plans; roof, façade and furniture are indicative.", "plans": [["403e3a73260aa12eeffedd23c328236f", "Option 1: Window kitchen"], ["1baf0053d914f6619ef070c084d10051", "Option 2: Stair kitchen"], ["54c7fa81173f9579782d192ec50ac6ac", "Option 3: Podium kitchen"]], "pdfs": [["a2b78ce852afa6a8995e0290157c4c71", "4.5 × 8.9 m floor plans"]]}, {"id": "design-3-saved", "title": "Design 3: big podium with a sunken table", "date": "2026-11-08", "order": 6, "cellar": false, "footprint": {"w": 5, "l": 8}, "options": ["A: As saved", "B: Adjusted"], "modelAsset": "3a336495cd9edba22324f657120854cd", "sourceUrl": "", "summary": "Design 3 from the podium round as saved to Drive. WC at the back of the east band, small room in the middle, bathroom at the front with the tub under the valley window. Plan B adjusts the band with a compact WC and an L-shaped bathroom.", "plans": [["084ae4fc2f8c49c7e0290bfcc87fb13b", "Ground floor A: design 3 as saved"], ["9e7417a7b62ac1238fd279d052e97e31", "Ground floor B: design 3 adjusted"], ["c56404e1840f449e54f34df458ee7f86", "Attic (same in A and B)"]], "pdfs": [["9fe948352889afff62a6a07e8dfc96c2", "Design 3 floor plans"]]}, {"id": "podium-stair-east-band", "title": "Podium with the stair, rooms on the east gable", "date": "2026-11-08", "order": 5, "cellar": false, "footprint": {"w": 5, "l": 8}, "options": ["Podium L", "Podium along the stair", "Big podium with a sunken table"], "modelAsset": "d89e6f47e8b849307ee20bf14723f425", "sourceUrl": "https://claude.ai/artifact/6ST6o3NXAq9nPNpQ5Q794w", "summary": "The podium fills the west end by the terrace and the stair grows out of it. Entrance in the long uphill wall beside the stair; small room, WC and bathroom stacked in one band along the east gable; 2.3 m kitchen on the downhill wall.", "plans": [["ffd7a2517565f05fd98deee1299bd9bb", "Option 1: Podium L (ground floor, attic)"], ["931521b27d9b3700a665f2b714f34d67", "Option 2: Podium along the stair (ground floor, attic)"], ["81453fe40e9261c02a71c8a34d88fb39", "Option 3: Big podium with a sunken table (ground floor, attic)"]], "pdfs": []}, {"id": "design-3-forks", "title": "Five forks of design 3", "date": "2026-11-07", "order": 4, "cellar": false, "footprint": {"w": 5, "l": 8}, "options": ["Corner door", "Door by the stair", "Door through the kitchen", "Coats under the stair", "Bath with a view"], "modelAsset": "63d85fdfbc4076db17de536b73b67733", "sourceUrl": "https://claude.ai/artifact/SHpzrGoktkCjVkr9tBGpJB", "summary": "The long podium and the stair stay exactly as they were. Every fork adds a door to the terrace, opens the kitchen to the living room, gives the bathroom a tub and drops the hallway behind the entrance.", "plans": [["861d18ffba0a0dfb69a68eff1908ab23", "Option 1: Corner door (ground floor, attic)"], ["6153f16ce4d9bba291f3c93b56cb7521", "Option 2: Door by the stair (ground floor, attic)"], ["ef451b7f42cd04edf934edbaff4b1cd7", "Option 3: Door through the kitchen (ground floor, attic)"], ["4c33494c4818f7fca8d888fd96d24d82", "Option 4: Coats under the stair (ground floor, attic)"], ["197c5a0195802e74d371c2e84ae42297", "Option 5: Bath with a view (ground floor, attic)"]], "pdfs": []}, {"id": "no-cellar-round-2", "title": "No cellar, round two", "date": "2026-11-07", "order": 3, "cellar": false, "footprint": {"w": 5, "l": 8}, "options": ["Island by the fire", "Kitchen on the uphill wall", "Long podium"], "modelAsset": "772d06b7c110d35f809d8523c56b53f0", "sourceUrl": "https://claude.ai/artifact/GiJDHzEVePR6WHQq62kqW9", "summary": "Same attic, stair B and stove on the downhill wall. The entrance moves to the long uphill wall and opens straight into the living space, the worktop grows to about 2.3 m, and the podium changes shape in each design.", "plans": [["4ece20c4052a714e4a38147d20fc5a6b", "Option 1: Island by the fire (ground floor, attic)"], ["8e5e46be7e165fc12dd0283317a13e5e", "Option 2: Kitchen on the uphill wall (ground floor, attic)"], ["aa86cbbf201f47bd62c8816a9c73c561", "Option 3: Long podium (ground floor, attic)"]], "pdfs": []}, {"id": "no-cellar-round-1", "title": "No cellar, round one", "date": "2026-11-07", "order": 2, "cellar": false, "footprint": {"w": 5, "l": 8}, "options": ["Zádveří u štítu", "Pracovna s výhledem", "Pokojík na pódiu"], "modelAsset": "8995178675248af0e579db9d84ca831e", "sourceUrl": "https://claude.ai/artifact/7dEWLcp2zej4QwTPU9dwZ7", "summary": "Based on layout B: podium, stove in the middle of the downhill wall, stair along the uphill wall. With the cellar gone, the bathroom, a separate WC and a small 3–4 m² room move to the ground floor. Gentler roof.", "plans": [["94e6069258cbc536d2b4c9f33e11e2b5", "Option 1: Zádveří u štítu (ground floor, attic)"], ["84653a8590f1071032851ec77982de26", "Option 2: Pracovna s výhledem (ground floor, attic)"], ["f93adbc73df80fd25afa79a53145981b", "Option 3: Pokojík na pódiu (ground floor, attic)"]], "pdfs": []}, {"id": "cellar-5x8", "title": "Two layouts with a cellar", "date": "2026-11-07", "order": 1, "cellar": true, "footprint": {"w": 5, "l": 8}, "options": ["A: Spiral by the wall", "B: Stair wall"], "modelAsset": "9165c9819f639ea70123f9a7993c5693", "sourceUrl": "https://claude.ai/artifact/8vjA15NgjGCj5DbVtZ84Ju", "summary": "The 5 × 8 m house across the slope, long side facing downhill, with a terrace off the west gable and a cellar below. Two ways to do the stair.", "plans": [["de537e8b661f5391db2808164fc41237", "Option 1: Spiral by the wall (ground floor, attic, cellar)"], ["d213ad9e934465b81f16a547c342d449", "Option 2: Stair wall (ground floor, attic, cellar)"]], "pdfs": []}]</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function h(tag, attrs, kids){
+  var el = document.createElement(tag);
+  if (attrs) for (var k in attrs){ var v = attrs[k]; if (v == null || v === false) continue;
+    if (k === "text") el.textContent = v; else if (k === "class") el.className = v;
+    else if (k.slice(0,2) === "on") el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? "" : v); }
+  (kids || []).forEach(function(c){ if (c != null) el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return el;
+}
+function asset(id, ext){ return "assets/" + id + "." + ext; }
+function safeUrl(u){ return (typeof u === "string" && /^https:\/\//.test(u)) ? u : null; }
+function fmtM(n){ return (Math.round(n*100)/100).toString(); }
+function fpLabel(d){ var f = d.footprint; return f ? fmtM(f.w) + " × " + fmtM(f.l) + " m" : null; }
+function fmtDate(s){ var t = new Date(s + "T12:00:00"); return isNaN(t) ? s : t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); }
+var S = { designs: [], filter: "all", sel: null, tab: null };
+var PX = 5.2;
+function glyph(d){
+  var f = d.footprint || {}, NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS,"svg");
+  svg.setAttribute("width","60"); svg.setAttribute("height","34"); svg.setAttribute("viewBox","0 0 60 34"); svg.setAttribute("class","glyph");
+  function r(cls, a, b){ var e = document.createElementNS(NS,"rect"); e.setAttribute("class",cls); e.setAttribute("x",(60-a*PX)/2); e.setAttribute("y",(34-b*PX)/2); e.setAttribute("width",a*PX); e.setAttribute("height",b*PX); svg.appendChild(e); }
+  r("ref", 10, 5); r("fp", Math.max(f.l,f.w), Math.min(f.l,f.w)); return svg;
+}
+function visible(){ return S.designs.filter(function(d){ return S.filter === "all" || (S.filter === "cellar" ? d.cellar : fpLabel(d) === S.filter); }); }
+function renderFilters(){
+  var box = $("filters"); box.textContent = "";
+  var opts = [["all","All"]];
+  S.designs.forEach(function(d){ var l = fpLabel(d); if (!opts.some(function(o){ return o[0] === l; })) opts.push([l,l]); });
+  opts.push(["cellar","With cellar"]);
+  opts.forEach(function(o){ box.appendChild(h("button",{class:"chip",type:"button","aria-pressed":String(S.filter===o[0]),text:o[1],onclick:function(){ S.filter=o[0]; renderFilters(); renderRegister(); }})); });
+}
+function renderRegister(){
+  var ul = $("register"); ul.textContent = "";
+  visible().forEach(function(d){
+    var n = d.plans.length + d.pdfs.length;
+    var meta = h("span",{class:"meta"},[h("span",{text:fpLabel(d)}), d.options.length > 1 ? h("span",{text:d.options.length + " options"}) : null, h("span",{class:"has",text:"3D"}), n ? h("span",{class:"has",text:"Plans"}) : null]);
+    ul.appendChild(h("li",null,[h("a",{class:"row",href:"#"+d.id,"aria-current":String(S.sel===d.id)},[glyph(d), h("span",null,[h("span",{class:"nm",text:d.title}), meta])])]));
+  });
+  $("countline").textContent = S.designs.length + " designs so far, each with its 3D model and floor plans.";
+}
+function current(){ return S.designs.filter(function(d){ return d.id === S.sel; })[0] || null; }
+var frameRef = null;
+function renderDetail(){
+  var main = $("detail"); main.textContent = "";
+  var d = current();
+  $("shell").classList.toggle("has-sel", !!location.hash && !!d);
+  if (!d){ main.appendChild(h("div",{class:"empty"},["Pick a design from the list."])); return; }
+  var nPlans = d.plans.length + d.pdfs.length;
+  if (!S.tab) S.tab = "model";
+  var facts = h("dl",{class:"facts"});
+  [["Footprint",fpLabel(d)],["Cellar",d.cellar?"Yes":"No"],["Options",d.options.join(", ")],["Date",fmtDate(d.date)]].forEach(function(f){ facts.appendChild(h("div",null,[h("dt",{text:f[0]}),h("dd",{text:f[1]})])); });
+  main.appendChild(h("a",{class:"btn back",href:"#"},["All designs"]));
+  main.appendChild(h("header",{class:"dhead"},[h("h2",{text:d.title}), h("p",{class:"summary",text:d.summary}), facts]));
+  var links = h("div",{class:"links"});
+  if (S.tab === "model"){
+    links.appendChild(h("button",{class:"btn",type:"button",onclick:function(){ var st = frameRef && frameRef.parentNode; if (st && st.requestFullscreen) st.requestFullscreen().catch(function(){}); }},["Full screen"]));
+    links.appendChild(h("a",{class:"btn",href:asset(d.modelAsset,"html"),target:"_blank"},["Open model in its own tab"]));
+  }
+  if (safeUrl(d.sourceUrl)) links.appendChild(h("a",{class:"btn",href:d.sourceUrl,target:"_blank",rel:"noopener"},["Open online page"]));
+  var tabs = h("div",{class:"tabs",role:"tablist"},[
+    h("button",{class:"tab",role:"tab",type:"button","aria-selected":String(S.tab==="model"),onclick:function(){ S.tab="model"; renderDetail(); }},["3D model"]),
+    h("button",{class:"tab",role:"tab",type:"button","aria-selected":String(S.tab==="plans"),disabled:!nPlans,onclick:function(){ S.tab="plans"; renderDetail(); }},["Floor plans (" + nPlans + ")"])
+  ]);
+  main.appendChild(h("div",{class:"toolbar"},[tabs, links]));
+  if (S.tab === "model"){
+    var fr = h("iframe",{title:"3D model: " + d.title, src:asset(d.modelAsset,"html"), allow:"fullscreen"});
+    main.appendChild(h("div",{class:"stage"},[fr])); frameRef = fr;
+  } else {
+    var wrap = h("div",{class:"plans"});
+    d.plans.forEach(function(p){ var u = asset(p[0],"png");
+      wrap.appendChild(h("figure",{class:"plan"},[h("a",{href:u,target:"_blank"},[h("img",{src:u,alt:p[1],loading:"lazy"})]), h("figcaption",null,[h("span",{text:p[1]}), h("a",{href:u,target:"_blank"},["Open full size"])])]));
+    });
+    if (d.pdfs.length){ var fl = h("div",{class:"filelist"}); d.pdfs.forEach(function(p){ fl.appendChild(h("a",{class:"btn",href:asset(p[0],"pdf"),target:"_blank"},["PDF: " + p[1]])); }); wrap.appendChild(fl); }
+    main.appendChild(wrap);
+  }
+}
+function route(){
+  var id = decodeURIComponent((location.hash||"").replace(/^#/,""));
+  var wide = window.matchMedia("(min-width: 901px)").matches;
+  if (id && S.designs.some(function(d){ return d.id === id; })){ if (S.sel !== id) S.tab = null; S.sel = id; }
+  else if (wide){ if (!current()){ S.sel = S.designs[0].id; S.tab = null; } }
+  else S.sel = null;
+  renderRegister(); renderDetail();
+}
+window.addEventListener("hashchange", function(){ route(); window.scrollTo(0,0); });
+S.designs = JSON.parse($("design-data").textContent).sort(function(a,b){ return b.date.localeCompare(a.date) || b.order - a.order; });
+renderFilters(); route();
+})();
+</script>
+</body>
+</html>
